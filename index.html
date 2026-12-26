@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120d20">
+<title>A little mystery</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+  body{min-height:100vh;display:grid;place-items:center;overflow:hidden;color:#fff5ed;background:radial-gradient(ellipse at 50% 20%,#56304e 0%,#21162d 42%,#0d0b18 100%)}
+  .stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none}
+  .stars{background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 78% 22%,#f4c9d8 45%,transparent 55%),radial-gradient(2px 2px at 65% 78%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 28% 70%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 90% 60%,#f4c9d8 45%,transparent 55%);opacity:.65}
+  .wrap{width:min(92vw,520px);text-align:center;position:relative;z-index:1;padding:28px 18px}
+  .eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e7b9c9;margin-bottom:24px}
+  .envelope-area{height:230px;display:grid;place-items:center;perspective:900px}
+  .envelope{width:min(78vw,330px);height:190px;position:relative;cursor:pointer;filter:drop-shadow(0 22px 30px #0008);transition:transform .5s}
+  .env-back{position:absolute;inset:0;background:#d9a9b8;border-radius:8px}
+  .letter{position:absolute;left:8%;width:84%;height:84%;top:8%;background:#fff8f0;color:#553347;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:20px;transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:2}
+  .letter span{font-size:18px;font-style:italic}
+  .flap{position:absolute;inset:0;background:#bd8097;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .75s ease;z-index:4;border-radius:8px 8px 0 0}
+  .pocket{position:absolute;inset:0;background:#e7bac7;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:8px}
+  .seal{position:absolute;z-index:5;left:50%;top:49%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#8f3f61;color:#fff;font-size:22px;box-shadow:0 3px 12px #4b1835aa;transition:opacity .3s}
+  .hint{font:12px Arial,sans-serif;letter-spacing:.12em;color:#d9c2d0;margin-top:8px}
+  .message{opacity:0;transform:translateY(18px);transition:opacity .9s ease .45s,transform .9s ease .45s;margin:14px auto 0;max-width:470px}
+  .message .small{font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e7b9c9;margin-bottom:18px}
+  h1{font-size:clamp(27px,7vw,43px);line-height:1.2;font-weight:normal;margin:0;color:#fff3e9;text-wrap:balance}
+  .name{display:block;margin-top:16px;color:#f0b8ca;letter-spacing:.14em;font-size:clamp(30px,8vw,49px);text-shadow:0 0 28px #e99bb855}
+  .ornament{color:#e6a9bf;font-size:24px;margin:20px 0 10px}
+  .again{margin-top:25px;border:1px solid #d9a9b866;color:#f5dce5;background:#ffffff0b;border-radius:30px;padding:11px 20px;font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+  .opened .flap{transform:rotateX(180deg);z-index:1}
+  .opened .seal{opacity:0}
+  .opened .letter{transform:translateY(-92px);z-index:5}
+  .opened .message{opacity:1;transform:translateY(0)}
+  .opened .hint{opacity:0}
+  .heart{display:inline-block;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{transform:scale(1.18)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap" id="scene">
+  <div class="eyebrow">A sealed little secret</div>
+  <div class="envelope-area">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the secret letter">
+      <div class="env-back"></div>
+      <div class="letter"><span>For the one hidden between the lines…</span></div>
+      <div class="flap"></div><div class="pocket"></div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">TAP THE LETTER TO REVEAL THE SECRET</div>
+  <section class="message" aria-live="polite">
+    <div class="small">The mystery is solved</div>
+    <h1>And the mystery lady<br>of thy poems is</h1>
+    <span class="name">L.O.V.I.N.S.A</span>
+    <div class="ornament"><span class="heart">♥</span></div>
+    <button class="again" id="again">Close the secret</button>
+  </section>
+</main>
+<script>
+ const scene=document.getElementById('scene');
+ const envelope=document.getElementById('envelope');
+ const again=document.getElementById('again');
+ function openLetter(){scene.classList.add('opened')}
+ function closeLetter(){scene.classList.remove('opened')}
+ envelope.addEventListener('click',openLetter);
+ envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+ again.addEventListener('click',closeLetter);
+</script>
+</body>
+</html>
